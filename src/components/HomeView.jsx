@@ -1,5 +1,4 @@
 import {
-  Bell,
   Search,
   SlidersHorizontal,
   Scale,
@@ -44,34 +43,10 @@ export function HomeView({
   onOpenConsult,
   onOpenMap,
   onOpenFilter,
-  onOpenNotifications,
-  unreadNotifs,
   onSeeAll,
 }) {
   return (
     <div className="app-scroll">
-      {/* Top Greeting Header */}
-      <header className="top-header">
-        <div className="user-greeting">
-          <div className="avatar-circle" title="Burchetta & Associates Client Portal">
-            BA
-          </div>
-          <div>
-            <div className="greeting-sub">Hello 👋</div>
-            <div className="greeting-name">Burchetta &amp; Associates</div>
-          </div>
-        </div>
-        <button
-          type="button"
-          className="notif-btn"
-          onClick={onOpenNotifications}
-          aria-label="Notifications"
-        >
-          <Bell size={18} strokeWidth={2} />
-          {unreadNotifs > 0 && <span className="notif-badge">{unreadNotifs}</span>}
-        </button>
-      </header>
-
       {/* Search & Filter Row */}
       <div className="search-row">
         <div className="search-box">

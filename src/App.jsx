@@ -8,6 +8,7 @@ import {
   INITIAL_NOTIFICATIONS,
 } from './data/burchettaData';
 import { StatusBar } from './components/StatusBar';
+import { TopAppBar } from './components/TopAppBar';
 import { HomeView } from './components/HomeView';
 import { CasesView } from './components/CasesView';
 import { MessagesView } from './components/MessagesView';
@@ -131,6 +132,11 @@ export function App() {
   return (
     <main className="phone-shell" aria-label="Burchetta & Associates Mobile App Prototype">
       <StatusBar />
+      <TopAppBar
+        unreadNotifs={unreadNotifs}
+        onOpenNotifications={() => setNotifOpen(true)}
+        onGoHome={() => setActiveTab('home')}
+      />
 
       {toast && (
         <div
@@ -173,8 +179,6 @@ export function App() {
           onOpenConsult={(card) => setConsultModal({ open: true, card })}
           onOpenMap={(officeId) => setMapModal({ open: true, officeId })}
           onOpenFilter={() => setFilterOpen(true)}
-          onOpenNotifications={() => setNotifOpen(true)}
-          unreadNotifs={unreadNotifs}
           onSeeAll={() => {
             setActiveCategory('all');
             setActiveSegment('all');
