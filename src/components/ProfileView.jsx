@@ -4,8 +4,10 @@ import { ATTORNEYS, FIRM_INFO } from '../data/burchettaData';
 export function ProfileView({ savedCards, onOpenCard, onOpenMap }) {
   return (
     <div className="app-scroll">
-      <div className="screen-header">
-        <h2 className="screen-title">Firm &amp; Profile</h2>
+      <div className="screen-header" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <h3 style={{ fontSize: 13.5, fontWeight: 800, margin: 0 }}>
+          Leadership &amp; Counsel
+        </h3>
         <a
           href={FIRM_INFO.website}
           target="_blank"
@@ -16,11 +18,6 @@ export function ProfileView({ savedCards, onOpenCard, onOpenMap }) {
           <Globe size={14} /> Website
         </a>
       </div>
-
-      {/* Principal & Of Counsel Bios */}
-      <h3 style={{ fontSize: 13.5, fontWeight: 800, margin: '4px 0 10px' }}>
-        Leadership &amp; Counsel
-      </h3>
       {ATTORNEYS.map((att) => (
         <div key={att.id} className="case-card">
           <div style={{ display: 'flex', alignItems: 'center', gap: 11, marginBottom: 8 }}>

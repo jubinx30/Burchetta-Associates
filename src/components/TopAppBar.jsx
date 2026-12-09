@@ -1,6 +1,15 @@
 import { Bell } from 'lucide-react';
 
-export function TopAppBar({ unreadNotifs, onOpenNotifications, onGoHome }) {
+const PAGE_TITLES = {
+  cases: 'My Cases',
+  messages: 'Messages',
+  profile: 'Firm & Profile',
+};
+
+export function TopAppBar({ activeTab, unreadNotifs, onOpenNotifications, onGoHome }) {
+  const isHome = activeTab === 'home';
+  const pageTitle = PAGE_TITLES[activeTab];
+
   return (
     <header className="top-app-bar">
       <button
@@ -13,8 +22,10 @@ export function TopAppBar({ unreadNotifs, onOpenNotifications, onGoHome }) {
           BA
         </div>
         <div>
-          <div className="greeting-sub">Hello 👋</div>
-          <div className="greeting-name">Burchetta &amp; Associates</div>
+          {isHome && <div className="greeting-sub">Hello 👋</div>}
+          <div className="greeting-name">
+            {isHome ? 'Burchetta & Associates' : pageTitle}
+          </div>
         </div>
       </button>
 

@@ -133,6 +133,7 @@ export function App() {
     <main className="phone-shell" aria-label="Burchetta & Associates Mobile App Prototype">
       <StatusBar />
       <TopAppBar
+        activeTab={activeTab}
         unreadNotifs={unreadNotifs}
         onOpenNotifications={() => setNotifOpen(true)}
         onGoHome={() => setActiveTab('home')}

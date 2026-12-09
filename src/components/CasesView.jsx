@@ -3,8 +3,7 @@ import { Plus, MapPin, UserCheck, ArrowRight } from 'lucide-react';
 export function CasesView({ cases, onOpenConsult }) {
   return (
     <div className="app-scroll">
-      <div className="screen-header">
-        <h2 className="screen-title">My Cases</h2>
+      <div className="screen-header" style={{ justifyContent: 'flex-end' }}>
         <button
           type="button"
           className="see-all-btn"

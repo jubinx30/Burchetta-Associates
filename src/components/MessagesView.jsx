@@ -15,13 +15,10 @@ export function MessagesView({ messages, onSendMessage }) {
 
   return (
     <div className="app-scroll" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <div className="screen-header">
-        <div>
-          <h2 className="screen-title">Messages</h2>
-          <span style={{ fontSize: 11.5, color: '#6b7280' }}>
-            Direct Client &amp; Intake Channel
-          </span>
-        </div>
+      <div className="screen-header" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <span style={{ fontSize: 12, fontWeight: 600, color: '#6b7280' }}>
+          Secure Client Thread
+        </span>
         <a
           href={`tel:${FIRM_INFO.phone}`}
           className="notif-btn"
